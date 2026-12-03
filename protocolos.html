@@ -283,6 +283,7 @@ function montarHub(){
   const m = PROT.find(p => p.id === "mestre");
   document.getElementById("hub").innerHTML =
     `<div class="comece"><a class="c preto" href="#p=mestre"><div class="b"><div class="i"><span class="pic grande">${ico("foguete", 44)}</span><div><span class="selo">COMECE POR AQUI</span><h3>${esc(m.nome)}</h3><p class="r" style="margin-top:8px;max-width:640px">${esc(m.resumo)}</p></div><span class="seta">ABRIR PROTOCOLO →</span></div></div></a></div>`
+    + `<div class="comece" style="margin-top:-24px"><a class="c" href="claude-inicial.html"><div class="b"><div class="i"><span class="pic grande">${ico("foguete", 44)}</span><div><span class="selo">NOVO · CLAUDE INICIAL</span><h3>Um CLAUDE.md que entrevista você</h3><p class="r" style="margin-top:8px;max-width:640px">Cole um arquivo na sua pasta. O Claude te entrevista e monta o seu sistema de trabalho: pastas, memória, segundo cérebro, protocolos e regras que economizam token.</p></div><span class="seta">ABRIR GUIA →</span></div></div></a></div>`
     + GRUPOS.map(g => `<div class="grupo"><div class="nome">${ico(g.ic, 24)}<div><b>${g.nome}</b><small>${g.sub}</small></div></div>
       <div class="lista">${g.ids.map(id => PROT.find(p => p.id === id)).filter(Boolean).map(p => cartao(p)).join("")}</div></div>`).join("");
 }
