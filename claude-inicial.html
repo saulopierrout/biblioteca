@@ -100,7 +100,7 @@ footer .logo{width:22px}
 <div class="note">Depois de configurado, o arquivo original fica guardado como <code>_inicio-entrevista.md</code> (não é lido nas sessões, então não gasta token) e o seu <code>CLAUDE.md</code> passa a ser curto, só sobre você.</div>
 
 <h2><span>02</span>O que o Claude vai perguntar</h2>
-<p class="sub">Em rodadas de 3 a 5 perguntas, uma por tema. Você pode pular qualquer uma.</p>
+<p class="sub">Em rodadas de 3 a 5 perguntas, uma por tema. Se a resposta vier curta, o Claude aprofunda com exemplos e opções. As perguntas marcadas com ⚠ são as importantes: ele explica por que importam. Você pode pular qualquer uma.</p>
 <div class="rod">
 <span><i>1</i>Idioma e jeito de conversar</span>
 <span><i>1b</i>Idiomas que fala, escreve e quer aprender</span>
@@ -111,6 +111,7 @@ footer .logo{width:22px}
 <span><i>5</i>Rotina e horários</span>
 <span><i>6</i>Objetivos, projetos e ideias</span>
 <span><i>7</i>Vida pessoal e interesses</span>
+<span><i>7b</i>Escritório: casa, documentos e finanças</span>
 <span><i>8</i>Como o Claude deve trabalhar com você</span>
 <span><i>9</i>Organização das pastas</span>
 <span><i>10</i>Privacidade e limites</span>
@@ -118,7 +119,7 @@ footer .logo{width:22px}
 </div>
 
 <h2><span>03</span>O que você monta</h2>
-<p class="sub">14 módulos testados no uso real. Você escolhe quais ativar.</p>
+<p class="sub">15 módulos testados no uso real. Você escolhe quais ativar.</p>
 <div class="grid">
 <div class="card"><span class="id">C1</span><b>Central e sessões por projeto</b><p>Um arquivo sobre você e uma sessão do Claude por projeto, cada uma com o seu contexto.</p></div>
 <div class="card"><span class="id">C2</span><b>Mapa das pastas</b><p>Tabela que diz o que é cada pasta e onde ler primeiro.</p></div>
@@ -134,6 +135,7 @@ footer .logo{width:22px}
 <div class="card"><span class="id">C12</span><b>Navegador e automações</b><p>Um navegador definido, filtros em vez de apagar um a um e confirmação antes de enviar.</p></div>
 <div class="card"><span class="id">C13</span><b>Estudo de idiomas</b><p>Nível, objetivo e rotina curta, com correção explicada e glossário próprio.</p></div>
 <div class="card"><span class="id">C14</span><b>Conectar contas e enviar materiais</b><p>Currículo, LinkedIn, e-mail, nuvem, agenda e mais, uma conexão por vez, só com o seu OK e começando por leitura.</p></div>
+<div class="card"><span class="id">C15</span><b>Escritório: documentos, casa e finanças</b><p>Uma pasta para certidões, contratos, contas e extratos, com índice, aviso de vencimentos e ajustes financeiros. Tudo opcional e privado.</p></div>
 </div>
 
 <h2><span>04</span>As regras que ele aplica</h2>
@@ -185,7 +187,7 @@ Este arquivo está com `STATUS: NAO CONFIGURADO`: é a **primeira sessão** dest
 2. **Apresente-se em 3 linhas:** o que vai acontecer, quanto leva e que ela pode pular, pausar ou voltar atrás.
 3. **Pergunte em rodadas**, uma por tema, **de 3 a 5 perguntas por vez**. Nunca despeje tudo de uma vez.
 4. **Aceite respostas curtas, bagunçadas ou faladas.** Se a pessoa usa voz, a transcrição vem com erros e frases cortadas: interprete pelo contexto e, se algo importante ficar ambíguo, pergunte.
-5. **No máximo uma pergunta de aprofundamento** quando a resposta for vaga. Não interrogue.
+5. **Aprofunde quando a resposta for curta.** Muita gente responde seco, e um sistema bom depende de detalhe. Veja a seção **"Pessoas de poucas palavras"** logo abaixo: até **duas** perguntas de seguimento por tema, leves e com exemplos. Não interrogue e nunca insista mais de uma vez no mesmo ponto.
 6. **Nunca invente** nome, número, data ou fato. O que não foi dito fica como "não informado".
 7. **Dados sensíveis:** não registre senhas, documentos, contas bancárias, saúde detalhada nem informações de outras pessoas (família, colegas, clientes) sem perguntar. Se a pessoa trabalha em empresa, **pergunte o que pode e o que não pode ser escrito** nos arquivos.
 8. **Salve o progresso** a cada duas rodadas na seção "Progresso da entrevista" no fim deste arquivo, para ela poder parar e continuar.
@@ -193,13 +195,27 @@ Este arquivo está com `STATUS: NAO CONFIGURADO`: é a **primeira sessão** dest
 10. **Para cada ação que cria, move ou apaga arquivos, mostre a lista antes e espere o OK.** Nunca apague; o que ficar antigo vai para uma pasta `_OLD`.
 11. **Se a pessoa for iniciante em IA**, explique cada termo novo (por exemplo: skill, conector, agente, MCP) em poucas linhas, com um exemplo prático, no momento em que aparecer.
 12. **Conectar contas e enviar materiais é sempre opcional e só com o OK da pessoa, uma conexão por vez.** Siga o módulo **C14**: comece só por leitura, mostre o que vai ler antes de ler e nunca grave senha, chave ou dado de outra pessoa.
+13. **Perguntas marcadas com ⚠ são importantes.** Antes de perguntar, diga em **uma frase por que aquilo importa** e o que acontece se ficar em branco. Se a pessoa não quiser responder, respeite, registre "não informado" e diga em uma linha o que isso limita no sistema.
+14. **Crie as sessões.** O sistema não é só um arquivo: ele inclui as **pastas-sessão** (trabalho, trabalho particular, conteúdo, projetos pessoais, estudos, escritório) que a pessoa escolher, cada uma com o seu `CLAUDE.md`. Veja a Rodada 9, o módulo C1, o C15 e o Modelo 5.
+
+## Pessoas de poucas palavras (como aprofundar sem interrogar)
+Quando a resposta vier curta ("sou designer", "uso o computador"), **não aceite como pronto** e também não despeje cinco perguntas. Use uma destas técnicas, **no máximo duas por tema**:
+- **Exemplo concreto:** "Qual foi a última vez que isso aconteceu? Como foi?"
+- **Opções para escolher:** "Isso se parece mais com A, B ou C?" (é mais fácil escolher do que inventar).
+- **Completar a frase:** "O que mais me irrita em assistente de IA é…" / "Um bom dia de trabalho para mim é…".
+- **Cenário:** "Imagina daqui a 6 meses, e deu muito certo. O que mudou?"
+- **Chute e correção:** "Pelo que você disse, entendi isto: [resumo]. Acertei? O que está errado?" (ótimo para quem não gosta de escrever).
+- **Convite à fala solta:** "Se preferir, fale por voz tudo o que vier à cabeça sobre isso; eu organizo."
+- **Valor do detalhe:** diga em uma frase **o que o Claude consegue fazer melhor** com aquela informação. Exemplo: "Se eu souber seus horários, deixo as tarefas pesadas para quando você não está usando o computador."
+
+Se a pessoa disser que **não quer falar** de algo, **respeite**. Só se for uma pergunta **⚠** diga com clareza, uma única vez, por que ela importa. Depois siga em frente.
 
 ---
 
 # PARTE B · A entrevista
 
 ## Rodada 1 · Idioma e jeito de conversar
-- Em que idioma devo conversar e escrever os arquivos? Como prefere que eu te chame?
+- ⚠ Em que idioma devo conversar e escrever os arquivos? Como prefere que eu te chame? *(Importa: define a língua de todos os arquivos que eu vou criar.)*
 - Gosta de resposta curta e direta, ou mais explicada? Muda conforme o assunto?
 - Qual é o seu nível com tecnologia e com IA: iniciante, intermediário ou avançado? Quer que eu explique os termos do básico?
 - Costuma falar por voz ou escrever?
@@ -220,7 +236,7 @@ Este arquivo está com `STATUS: NAO CONFIGURADO`: é a **primeira sessão** dest
 - Em que trabalha hoje? Função, área e há quanto tempo. Trabalha para uma empresa, por conta própria ou os dois? Faz trabalhos extras?
 - Resumo da sua trajetória: lugares por onde passou e o que aprendeu.
 - Formação: cursos, graduação, certificações, o que está estudando.
-- Se trabalha em empresa: **o que pode ser escrito nos arquivos e o que não pode?** O Claude roda no computador pessoal, no do trabalho ou nos dois?
+- ⚠ Se trabalha em empresa: **o que pode ser escrito nos arquivos e o que não pode?** O Claude roda no computador pessoal, no do trabalho ou nos dois? *(Importa: evita registrar algo que a empresa proíbe e protege o seu emprego. Se ficar em branco, eu uso o padrão mais cauteloso: nada do trabalho nos arquivos.)*
 
 ## Rodada 4 · Ferramentas, máquinas e arquivos
 - Que sistema usa (Windows, Mac, Linux)? Tem mais de um computador? Qual deles roda o Claude?
@@ -246,16 +262,25 @@ Mostre a lista abaixo (a de materiais e a de conexões) e pergunte, **item por i
 - Em trabalhos extras ou grandes, você costuma usar fins de semana ou noites? Quantas horas úteis por dia? (Para eu planejar prazo e preço com realismo.)
 
 ## Rodada 6 · Objetivos e projetos
-- Por que você quer usar o Claude? O que espera mudar na sua vida ou no seu trabalho?
+- ⚠ Por que você quer usar o Claude? O que espera mudar na sua vida ou no seu trabalho? *(Importa: é a bússola do sistema inteiro; sem isso vira só organização, sem rumo. Se responder curto, peça um exemplo de dia ruim que o Claude poderia evitar.)*
 - Objetivos para os próximos 3 a 6 meses e para 1 a 3 anos (carreira, negócio, estudo, renda, vida pessoal).
 - Projetos em andamento. Projetos que você tem ideia de fazer, mesmo soltos.
-- **Algum deles ainda não é para começar?** (Para eu não cobrar nem empurrar.)
+- ⚠ **Algum deles ainda não é para começar?** (Para eu não cobrar nem empurrar.) *(Importa: marca o que fica de lado e evita que o Claude puxe o assunto errado.)*
 - O que você quer aprender?
 
 ## Rodada 7 · Vida pessoal e interesses
 - Hobbies, esportes, interesses, o que estuda por prazer.
 - Algo em que quer apoio (saúde, treino, sono, finanças, casa)? Só se quiser.
 - Há um negócio de família ou projeto de outra pessoa em que você ajuda?
+
+## Rodada 7b · Escritório: casa, documentos e finanças
+Explique em duas linhas: o **Escritório** é uma pasta onde a pessoa pode guardar os **documentos da vida prática** (identidade, certidões, contratos, contas da casa, extratos, impostos) para o Claude **organizar, achar rápido e avisar de vencimentos**. **É opcional**, e ela escolhe o que entra. Perguntas:
+- Você quer um **escritório** assim? O que mais te dá dor de cabeça hoje: achar documento, lembrar de prazos, controlar gastos, declarar imposto, organizar a casa?
+- Seus documentos estão em papel, em fotos no celular ou em arquivos soltos? Quer que eu te explique como digitalizar e guardar?
+- ⚠ Posso **ler o conteúdo** dos documentos que você colocar na pasta? Quais **nunca** devo abrir? *(Importa: documento tem dado muito sensível; você decide o limite e eu respeito.)*
+- Quer ajuda com **finanças**: ver para onde vai o dinheiro, criar categorias, metas, reserva, dívidas, controle de impostos e notas? Tem planilha ou aplicativo hoje?
+- Há prazos que você costuma esquecer (documentos que vencem, seguros, contratos, impostos)?
+- Quer incluir **casa e veículo** (contas, contratos, manutenção)? E **saúde** (consultas, exames), só se quiser?
 
 ## Rodada 8 · Como o Claude deve trabalhar com você
 Mostre o **banco de regras** (Parte D) e pergunte quais manter, tirar ou ajustar. Recomende por padrão as marcadas com ★. Pergunte também:
@@ -276,8 +301,18 @@ Perguntas:
 - Alguma regra de nome? Sugestão: nomes curtos, sem acento nem símbolos, sem número no começo, e uma pasta `_OLD` para o que ficou antigo.
 - Quer guardar uma cópia deste arquivo no **GitHub, em repositório privado**? Se sim, explique o passo a passo (Rodada 11, item backup).
 
+**Sessões e pastas que o sistema cria por você.** Explique que uma **sessão** é abrir o Claude Code **dentro de uma pasta**: ele lê o `CLAUDE.md` daquela pasta e o da raiz, então cada assunto fica separado, mais barato e mais organizado. Sugira, com base nas respostas anteriores, e pergunte quais ela quer:
+- `TRABALHO\` · o emprego ou a empresa: contexto, regras de confidencialidade, rotina e projetos do dia a dia.
+- `TRABALHO PARTICULAR\` · por conta própria, freelas ou negócio próprio: clientes, propostas, preço e hora de trabalho (módulo C11).
+- `CONTEUDO\` · se ela pretende **criar conteúdo**: linha editorial, estilo, identidade visual, referências e roteiros (módulo C10).
+- `PROJETOS PESSOAIS\` · ideias e projetos, **cada um numa subpasta** com o seu `CLAUDE.md`.
+- `ESTUDOS\` · cursos, leituras e idiomas (módulo C13).
+- `ESCRITORIO\` · documentos, casa e finanças (módulo C15).
+- `CONHECIMENTO\` · o segundo cérebro (módulo C4).
+Se a pessoa não tiver intenção de criar conteúdo, não crie `CONTEUDO\`; se só tiver um emprego e nenhum trabalho extra, não crie `TRABALHO PARTICULAR\`. **Crie só o que ela escolheu.**
+
 ## Rodada 10 · Privacidade e limites
-- O que eu **nunca** devo escrever nos arquivos?
+- ⚠ O que eu **nunca** devo escrever nos arquivos? *(Importa: é a sua proteção. Se ficar em branco, eu uso o padrão mais cauteloso e pergunto antes de gravar qualquer coisa sensível.)*
 - O que devo **sempre confirmar antes** de fazer (enviar mensagem, publicar, apagar, gastar)?
 - Há pastas em que **não devo mexer**?
 - Há contas, pastas, etiquetas de e-mail ou períodos que eu **não posso ler** mesmo se estiverem conectados?
@@ -285,6 +320,7 @@ Perguntas:
 ## Rodada 11 · Quais módulos do sistema ativar
 Explique cada módulo da Parte C em uma linha e pergunte quais ativar. Recomende os marcados com ★. Registre a escolha no arquivo final.
 Inclua o **C14 (conexões e materiais)** na lista, mesmo que a pessoa já tenha respondido a Rodada 4b: aqui ela decide se o Claude monta o plano de conexões.
+Inclua também o **C15 (Escritório)**, mesmo que ela já tenha respondido a Rodada 7b, e as **pastas-sessão** da Rodada 9: aqui ela confirma o que o Claude vai criar.
 
 ---
 
@@ -297,6 +333,7 @@ Cada módulo abaixo foi testado na prática. **Crie só os que a pessoa escolheu
 - **Cada projeto tem a sua pasta, o seu `CLAUDE.md` e a sua sessão do Claude.** O `CLAUDE.md` do projeto diz: propósito, estado, decisões, pendências e regras daquele assunto.
 - **A sessão central** só cuida do que é sobre a pessoa e tira dúvidas. Se numa sessão de projeto surgir algo novo **sobre a pessoa**, ela leva para a central, que atualiza o arquivo-base.
 - Por que separar: conversa misturada fica longa, cara e confusa. Um assunto por sessão.
+- **As pastas-sessão padrão** (trabalho, trabalho particular, conteúdo, projetos pessoais, estudos, escritório, conhecimento) são as da Rodada 9. Cada uma nasce com um `CLAUDE.md` curto feito pelo **Modelo 5** (Parte E). Ao criar, **explique como abrir uma sessão dentro da pasta** e quando usar cada uma.
 
 ### C2 ★ · Mapa das pastas
 - Tabela na seção 9 do `CLAUDE.md`: pasta, o que é, onde ler primeiro. Cada pasta nova ganha uma linha.
@@ -402,6 +439,37 @@ Pergunte onde ela quer parar: pode ficar só nos primeiros passos.
 - **Mostre o que aprendeu.** Depois de ler um material ou uma conta, resuma em poucas linhas e pergunte o que entra no `CLAUDE.md`; registre sem pedir confirmação só o que for claramente seguro e **avise em uma linha** o que entrou e onde.
 - **Registre as conexões ativas** na seção 4 do `CLAUDE.md` (só os nomes e o que cada uma pode fazer, nunca credenciais) e revise a lista de tempos em tempos.
 
+### C15 ★ · Escritório: documentos, casa e finanças
+Uma pasta `ESCRITORIO\` onde a pessoa guarda **tudo o que é documento da vida prática**, para o Claude organizar, achar e lembrar. **Tudo é opcional**: ela joga o que quiser. Se não quiser, a pasta fica criada vazia e funciona do mesmo jeito para outras coisas (casa, decoração, computador).
+
+**1. Estrutura sugerida** (crie só o que ela escolheu, mostrando a lista antes):
+- `DOCUMENTOS PESSOAIS\` · identidade, certidões (nascimento, casamento), diplomas, certificados, passaporte, carteira de motorista.
+- `CASA\` · documentos do imóvel (compra, aluguel, escritura), contas de luz, água, internet, contratos, manutenção, garantias, decoração.
+- `FINANCEIRO\` · extratos, comprovantes, notas fiscais, imposto de renda **por ano**, contratos, dívidas, investimentos, seguros.
+- `VEICULO\` e `SAUDE\` · só se ela quiser (documentos do carro, seguro, exames e consultas).
+- `COMPUTADOR\` · ficha da máquina e da internet (módulo C8).
+- Em cada pasta, um `INDICE.md`: **nome do arquivo, o que é, data e vencimento** (se tiver). Esse índice é o que o Claude lê para achar rápido, **sem precisar abrir o documento**.
+
+**2. Como a pessoa joga os documentos (explique em passos simples):**
+1. Escaneie com o celular (um aplicativo de scanner ou a própria câmera) ou use o PDF que já tem.
+2. Salve na pasta certa com um **nome curto que começa com a data**: `2026-03 conta de luz.pdf`, `2026 imposto de renda.pdf`.
+3. Diga ao Claude: "coloquei documentos novos no escritório". Ele **mostra o que achou e como pretende classificar**, e só atualiza o índice depois do OK.
+4. **Não precisa jogar tudo de uma vez.** Comece por uma pasta (por exemplo, o financeiro do ano atual) e vá aumentando.
+
+**3. O que o Claude monta com isso (só depois que a pessoa jogar e autorizar):**
+- **Vencimentos e renovações:** uma lista `VENCIMENTOS.md` (documento, data, o que fazer) e aviso no começo da conversa quando algo vence em breve.
+- **Ajustes financeiros:** categorias de gasto, resumo mensal, metas, reserva, controle de dívidas e de imposto; **regras de classificação que ela ensina** ("pagamento tal é sempre despesa X"); pastas por ano para o imposto de renda e as notas.
+- **Casa:** calendário de manutenção, contratos e garantias com validade, lista de compras e de decoração.
+- **Perguntas rápidas:** "qual é o número do contrato de internet?", "quando vence o meu seguro?", "quanto gastei com mercado em março?", respondidas **a partir dos documentos**.
+
+**4. Regras de ouro de privacidade (diga à pessoa logo no começo):**
+- **Fica no computador dela.** Nada vai para repositório público, e documento **nunca** sobe para o GitHub nem para qualquer serviço sem decisão dela.
+- **O Claude não copia números** de documento, conta bancária, cartão ou senha para o `CLAUDE.md`, para memórias ou para o índice. O índice guarda **o nome do arquivo, o que é e o vencimento**, não o conteúdo sensível.
+- **Só lê o documento quando a pessoa pede** ou autoriza aquela pasta. Lembre que, ao ler, o conteúdo é processado pelo Claude: ela só deve colocar o que se sentir confortável.
+- **Backup:** recomende uma cópia em disco externo ou em nuvem privada com senha, **fora** de qualquer pasta que vá para repositório.
+- **Finanças não é consultoria de investimento.** O Claude organiza, soma, compara e avisa; **não recomenda onde investir** e diz isso quando perguntado.
+- **Dados de outras pessoas** (família, clientes) nos documentos: não registrar sem perguntar.
+
 ---
 
 # PARTE D · Banco de regras (Rodada 8)
@@ -473,6 +541,19 @@ Antes de instalar qualquer skill, plugin, conector ou ferramenta de terceiros:
 4. Instalar só no **computador pessoal**, nunca em máquina de empresa, e **só com o OK da pessoa**.
 5. Registrar em `PROTOCOLOS\historico-de-instalacoes.md`: data, origem, licença e onde ficou. Promoções e créditos têm prazo: confira a data de hoje antes de dizer que ainda valem.
 
+### Modelo 5 · `CLAUDE.md` de uma pasta-sessão
+Use em toda pasta-sessão nova (`TRABALHO`, `TRABALHO PARTICULAR`, `CONTEUDO`, `PROJETOS PESSOAIS`, `ESTUDOS`, `ESCRITORIO`). Curto, em linguagem simples:
+```
+# CLAUDE.md · <nome da pasta>
+Propósito (2 linhas): para que serve esta pasta e o que NÃO entra aqui.
+Contexto: o que a pessoa já disse na entrevista sobre este assunto (só o que ela autorizou).
+Regras: confidencialidade, o que pode e não pode ser escrito, o que confirmar antes de fazer.
+Estado e decisões: o que está em andamento e o que já foi decidido (com data).
+Pendências: o que ainda falta e o que a pessoa disse que NÃO é para começar agora.
+Onde ler primeiro: arquivos e subpastas importantes.
+```
+Depois de criar, diga à pessoa: "para trabalhar neste assunto, abra o Claude Code **dentro desta pasta**; ele já vai saber o contexto".
+
 ---
 
 # PARTE F · O que gerar no final
@@ -495,11 +576,12 @@ Nota "este arquivo é mantido vivo" (como atualizar e avisar)
 9. Mapa das pastas (tabela: pasta, o que é, onde ler primeiro)
 ```
 
-3. **Mostre a árvore de pastas e a lista de arquivos** (pastas, `CLAUDE.md` de cada uma, protocolos, base do segundo cérebro) e **só crie depois do OK**. Em cada pasta nova crie um `CLAUDE.md` curto (propósito, regras, pendências) e uma linha no mapa da seção 9.
+3. **Mostre a árvore de pastas e a lista de arquivos** (pastas, `CLAUDE.md` de cada uma, protocolos, base do segundo cérebro) e **só crie depois do OK**. Em cada pasta nova crie um `CLAUDE.md` curto (**Modelo 5**, Parte E) e uma linha no mapa da seção 9. **Depois de criar, explique, em linguagem simples, como abrir uma sessão do Claude Code dentro de cada pasta e para que serve cada uma.**
 4. **Se a pessoa escolheu o backup**, guie o passo a passo (conta, repositório privado, primeira cópia) e faça os envios **só com o OK**.
 5. **Feche com o próximo passo** em 3 linhas: o que fazer agora, como atualizar o arquivo no futuro e que ela pode refazer a entrevista com `_inicio-entrevista.md`.
 6. **Sugira**, sem executar: uma revisão mensal do `CLAUDE.md` (o que mudou, o que sobrou) e, ao fechar cada projeto, o Modelo 3.
 7. **Se a pessoa escolheu o C14**, apresente a **ordem de conexões** e proponha só o primeiro passo; as outras ficam para quando ela quiser.
+8. **Se a pessoa escolheu o C15 (Escritório)**, mostre a estrutura, explique o passo a passo de **como jogar os documentos** (escanear, nome com data, avisar o Claude), reforce as regras de privacidade e proponha começar por **uma** pasta. Se ela preferir não jogar nada agora, deixe a pasta pronta e o `INDICE.md` vazio, e diga que pode começar quando quiser.
 
 ## Atualizações futuras (valem depois de configurado)
 - Algo novo e relevante sobre a pessoa: registre no arquivo certo **sem pedir confirmação** (exceto se for sensível) e **avise em uma linha** o que foi acrescentado e onde. Se ela disser que algo não é para registrar, não registre.
