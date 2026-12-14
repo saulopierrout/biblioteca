@@ -1,162 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude inicial · Protocolos · Saulo Pierrout</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude inicial · um CLAUDE.md que entrevista você · Saulo Pierrout</title>
 <meta name="description" content="Um arquivo para colar na sua pasta: o Claude te entrevista e monta o seu sistema de trabalho.">
-<meta property="og:type" content="website"><meta property="og:title" content="Claude inicial · Saulo Pierrout"><meta property="og:description" content="Um arquivo para colar na sua pasta: o Claude te entrevista e monta o seu sistema de trabalho."><meta property="og:url" content="https://saulopierrout.github.io/biblioteca/claude-inicial.html"><meta property="og:image" content="https://saulopierrout.github.io/biblioteca/og-protocolos-v2.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saulopierrout.github.io/biblioteca/og-protocolos-v2.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="Claude inicial · Saulo Pierrout"><meta property="og:description" content="Um arquivo para colar na sua pasta: o Claude te entrevista e monta o seu sistema de trabalho.">
+<meta property="og:url" content="https://saulopierrout.github.io/biblioteca/claude-inicial.html"><meta property="og:image" content="https://saulopierrout.github.io/biblioteca/og-protocolos-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saulopierrout.github.io/biblioteca/og-protocolos-v2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f7;--fg:#0b0b0c;--mut:#5b6068;--line:#d9dce1;--card:#fff;--acc:#E5194B}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--fg:#f2f3f5;--mut:#9aa0a8;--line:#2a2d32;--card:#17181b}}
-*{box-sizing:border-box}
+:root{
+  --bg:#F7F7F5; --ink:#0E0E10; --ink2:#2A2A2E; --muted:#6A6A70;
+  --line:rgba(14,14,16,.12); --line2:rgba(14,14,16,.22);
+  --accent:#E5194B; --accent-soft:rgba(229,25,75,.10);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --sans:"Archivo",system-ui,sans-serif;
+  --chanfro:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;line-height:1.55}
-a{color:inherit}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.logo{width:26px;height:auto;color:var(--fg);flex:none}
-.bar .nome{font-weight:800;font-size:15px;letter-spacing:.01em}
-.bar .papel{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
-.bar .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.chip{font:600 11px "JetBrains Mono",monospace;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card)}
-.chip:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:920px;margin:0 auto;padding:36px 16px 64px}
-.tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.04;margin:8px 0 14px;font-weight:800}
-.lead{color:var(--mut);font-size:18px;margin:0 0 22px;max-width:680px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
-button,.btn{font:600 13px "JetBrains Mono",monospace;background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
-button.sec,.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--fg)}
-.small{font-size:13px;color:var(--mut)}
-.autor{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:30px 0}
-.autor img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--acc)}
-.autor p{margin:0;color:var(--mut)}
-.autor b{color:var(--fg);font-size:17px}
-h2{font-size:23px;margin:44px 0 4px;font-weight:800}
-h2 span{font-family:"JetBrains Mono",monospace;color:var(--acc);font-size:14px;margin-right:8px}
-.sub{color:var(--mut);margin:0 0 14px}
-.steps{counter-reset:s;padding:0;list-style:none}
-.steps li{counter-increment:s;margin:12px 0;padding-left:44px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;break-inside:avoid}
-.card b{display:block;margin-bottom:2px}
-.card p{margin:0;color:var(--mut);font-size:14px}
-.card .id{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acc)}
-.rod{display:flex;flex-wrap:wrap;gap:8px}
-.rod span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
-.rod span i{font:600 11px "JetBrains Mono",monospace;color:var(--acc);font-style:normal;margin-right:6px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
-summary{cursor:pointer;font-weight:600}
-pre{background:#14110f;color:#f3ede6;border-radius:12px;padding:16px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:520px}
-.note{border-left:3px solid var(--acc);padding:6px 14px;color:var(--mut);margin:16px 0}
-footer{max-width:920px;margin:0 auto;padding:0 16px 48px;color:var(--mut);font-size:13px;display:flex;gap:10px;align-items:center}
-footer .logo{width:22px}
-@media (max-width:560px){.bar .papel{display:none}.autor{flex-direction:column;text-align:center}}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.10;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1440px;margin:0 auto;height:68px;padding:0 40px;display:flex;align-items:center;gap:32px}
+.marca{display:flex;align-items:center;gap:12px;flex-shrink:0;font:600 11px/1 var(--mono);letter-spacing:.32em}
+.marca svg{height:30px;width:auto}
+nav.menu{display:flex;gap:28px;margin:0 auto}
+nav.menu a{font:500 14px/1 var(--sans);color:var(--ink2);position:relative;padding:6px 0}
+nav.menu a.on{color:var(--ink)}
+nav.menu a.on:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent)}
+.hperfis{display:flex}
+.hperfis img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px;box-shadow:0 0 0 1px var(--line)}
+.hperfis a:first-child img{margin-left:0}
+.wrap{max-width:1440px;margin:0 auto;padding-left:40px;padding-right:40px}
+.rotulo{display:flex;align-items:center;gap:12px;font:500 11px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+.rotulo i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.rotulo a:hover{color:var(--accent)}
+h1{margin-top:16px;font-weight:900;font-stretch:108%;font-size:clamp(40px,5vw,76px);line-height:.92;letter-spacing:-.035em}
+h1 .de{color:var(--accent);font-weight:800}
+h1 .ponto{color:var(--accent)}
+.topo{padding-top:56px;padding-bottom:44px;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:end}
+.topo p.lead{margin-top:18px;max-width:600px;color:var(--ink2);line-height:1.6;font-size:17px}
+.acoes{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 24px;clip-path:var(--chanfro);font:500 12px var(--mono);letter-spacing:.16em;transition:background .2s,color .2s,filter .2s}
+.btn.prim{background:var(--accent);color:#fff;filter:drop-shadow(0 0 10px rgba(229,25,75,.35))}
+.btn.prim:hover{background:var(--ink)}
+.btn.out{background:var(--line2);color:var(--ink);position:relative;isolation:isolate}
+.btn.out:before{content:"";position:absolute;inset:1px;clip-path:var(--chanfro);background:#fff;z-index:-1;transition:background .2s}
+.btn.out:hover{color:#fff}.btn.out:hover:before{background:var(--ink)}
+.pequeno{margin-top:14px;font:400 11px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.caixa{clip-path:var(--chanfro);background:var(--line2);padding:1px}
+.caixa>div{clip-path:var(--chanfro);background:linear-gradient(135deg,#fff,#f3f3f1);padding:22px}
+.caixa.preta{background:var(--ink)}
+.caixa.preta>div{background:linear-gradient(135deg,#17171A,#0B0B0D);color:#fff}
+.caixa h4{font:500 10px var(--mono);letter-spacing:.18em;color:var(--muted);margin-bottom:8px}
+.caixa.preta h4{color:var(--accent)}
+.autor{display:flex;gap:18px;align-items:center}
+.autor img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--accent);flex-shrink:0}
+.autor b{display:block;font:800 20px var(--sans);letter-spacing:-.02em}
+.autor p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.sec{padding-top:56px}
+.sec h2{margin-top:12px;font:900 clamp(30px,3.4vw,46px)/.98 var(--sans);font-stretch:105%;letter-spacing:-.03em}
+.sec .sub{margin-top:12px;max-width:640px;color:var(--ink2);line-height:1.55}
+.grade{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grade.quatro{grid-template-columns:repeat(4,1fr)}
+.c{position:relative;transition:filter .3s,transform .3s}
+.c .b{clip-path:var(--chanfro);background:var(--line2);padding:1px;height:100%;transition:background .3s}
+.c .i{clip-path:var(--chanfro);background:linear-gradient(135deg,#fff,#f3f3f1);height:100%;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;transition:background .3s,color .3s}
+.c.est:hover{transform:translateY(-3px);filter:drop-shadow(0 0 7px rgba(229,25,75,.30)) drop-shadow(0 10px 22px rgba(229,25,75,.12))}
+.c.est:hover .b{background:var(--accent)}
+.c h3{font:700 18px/1.2 var(--sans);letter-spacing:-.01em}
+.c .r{font:400 13.5px/1.5 var(--sans);color:var(--muted)}
+.mono-id{font:500 10.5px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.mono-id b{color:var(--accent);font-weight:500}
+.rods{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.rod{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid var(--line2);background:#fff;font:500 13.5px var(--sans)}
+.rod i{font:500 11px var(--mono);font-style:normal;color:var(--accent);min-width:18px}
+/* passos em trilha */
+.trilha{position:relative;margin-top:30px;padding-left:56px;max-width:820px}
+.trilha .linha{position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--accent);box-shadow:0 0 10px rgba(229,25,75,.5)}
+.etapa{position:relative;margin-bottom:14px}
+.no{position:absolute;left:-56px;top:14px;width:40px;height:40px;display:grid;place-items:center;font:500 12px var(--mono);clip-path:var(--chanfro);background:var(--accent);color:#fff;isolation:isolate}
+.no:before{content:"";position:absolute;inset:1px;clip-path:var(--chanfro);background:var(--ink);z-index:-1}
+.cab2{clip-path:var(--chanfro);background:linear-gradient(135deg,#fff,#f3f3f1);padding:16px 20px;box-shadow:inset 0 0 0 1px var(--line2)}
+.cab2 b{display:block;font:700 17px var(--sans)}
+.cab2 p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+code{font:400 12.5px var(--mono);background:rgba(14,14,16,.06);padding:1px 5px}
+.dica{margin-top:18px;max-width:820px}
+.dica p{font-size:15px;line-height:1.55}
+.dica strong{color:#fff}
+details{margin-top:28px;max-width:100%}
+summary{display:inline-flex;cursor:pointer;padding:14px 20px;clip-path:var(--chanfro);background:var(--line2);font:500 11px var(--mono);letter-spacing:.16em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--accent);color:#fff}
+pre{margin-top:14px;font:400 12px/1.55 var(--mono);background:#0E0E10;color:#EDEDF0;padding:18px 20px;overflow:auto;max-height:620px;white-space:pre-wrap;word-break:break-word}
+.aviso-copia{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);z-index:70;padding:12px 18px;background:var(--ink);color:#fff;font:500 11px var(--mono);letter-spacing:.14em;clip-path:var(--chanfro);opacity:0;transition:all .3s}
+.aviso-copia.on{opacity:1;transform:translateX(-50%)}
+footer{margin-top:100px;border-top:1px solid var(--line);background:#fff}
+.fwrap{max-width:1440px;margin:0 auto;padding:36px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);color:var(--muted)}
+@media (max-width:1100px){
+  .hwrap{padding:0 16px;gap:14px} nav.menu{gap:16px} .wrap{padding-left:16px;padding-right:16px}
+  .topo{grid-template-columns:1fr;gap:28px} .grade,.grade.quatro{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .hperfis{display:none} .marca span{display:none}
+  .hwrap{padding:0 14px;gap:10px} nav.menu{gap:12px;margin:0 0 0 auto} nav.menu a{font-size:12.5px}
+  h1{font-size:38px} .grade,.grade.quatro{grid-template-columns:1fr}
+  .trilha{padding-left:50px} .no{left:-50px}
+  .btn{width:100%} .topo{padding-top:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 <header>
-  <div class="bar">
-    <span class="logo" aria-hidden="true"><svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="68.14 56.29 389.24 552.68"><path fill="currentColor" d="M328.26 230.12 A77.50 77.50 0 0 0 341.32 176.02 A47.90 47.90 0 1 0 272.15 224.96 L378.11 278.76 A125.40 125.40 0 0 1 431.52 330.68 A47.90 47.90 0 0 1 433.50 334.77 A47.90 47.90 0 0 1 437.28 351.16 A77.50 77.50 0 0 1 433.57 379.04 A125.40 125.40 0 0 1 421.15 405.89 A202.91 202.91 0 0 1 371.88 460.55 A202.91 202.91 0 0 0 388.84 426.51 A47.90 47.90 0 0 0 391.93 405.64 A47.90 47.90 0 0 0 372.83 370.88 A18.30 18.30 0 0 0 370.17 369.22 L232.77 299.37 A328.31 328.31 0 0 1 189.88 273.26 A125.40 125.40 0 0 1 170.89 256.45 A77.50 77.50 0 0 1 150.45 207.53 A125.40 125.40 0 0 1 204.37 98.56 A125.40 125.40 0 0 1 325.72 86.68 A125.40 125.40 0 0 1 385.91 141.82 A47.90 47.90 0 0 1 389.95 177.59 A77.50 77.50 0 0 1 354.44 223.62 A47.90 47.90 0 0 1 334.85 229.95 A47.90 47.90 0 0 1 328.26 230.13 Z"/><path fill="currentColor" d="M124.30 226.30 A202.91 202.91 0 0 0 116.29 251.34 A29.60 29.60 0 0 0 117.30 268.90 A77.50 77.50 0 0 0 135.97 297.39 A47.90 47.90 0 0 0 148.72 306.24 L309.29 382.53 A77.50 77.50 0 0 1 352.11 467.34 A202.91 202.91 0 0 1 286.06 581.71 A29.60 29.60 0 0 1 250.52 584.20 A125.40 125.40 0 0 1 195.50 501.83 A47.90 47.90 0 0 1 226.20 448.11 L226.21 448.12 A77.50 77.50 0 0 0 226.45 513.37 A29.60 29.60 0 0 0 247.83 529.91 A29.60 29.60 0 0 0 279.79 513.95 A47.90 47.90 0 0 0 276.21 465.38 A77.50 77.50 0 0 0 246.32 439.82 L178.87 407.15 A328.31 328.31 0 0 1 143.96 387.54 A125.40 125.40 0 0 1 90.73 314.28 A77.50 77.50 0 0 1 103.57 248.03 A125.40 125.40 0 0 1 124.30 226.30 Z"/></svg></span>
-    <div><div class="nome">Saulo Pierrout</div><div class="papel">motion designer</div></div>
-    <div class="links">
-      <a class="chip" href="protocolos.html">← Protocolos</a>
-      <a class="chip" href="https://www.linkedin.com/in/saulopierrout/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="chip" href="https://www.instagram.com/saulomotion/" target="_blank" rel="noopener">@saulomotion</a>
-      <a class="chip" href="https://www.instagram.com/saulopierrout/" target="_blank" rel="noopener">@saulopierrout</a>
-    </div>
+  <div class="hwrap">
+    <a class="marca" href="inicio.html" aria-label="Início"><svg viewBox="68.14 56.29 389.24 552.68" aria-hidden="true"><path fill="#0E0E10" d="M328.26 230.12 A77.50 77.50 0 0 0 341.32 176.02 A47.90 47.90 0 1 0 272.15 224.96 L378.11 278.76 A125.40 125.40 0 0 1 431.52 330.68 A47.90 47.90 0 0 1 433.50 334.77 A47.90 47.90 0 0 1 437.28 351.16 A77.50 77.50 0 0 1 433.57 379.04 A125.40 125.40 0 0 1 421.15 405.89 A202.91 202.91 0 0 1 371.88 460.55 A202.91 202.91 0 0 0 388.84 426.51 A47.90 47.90 0 0 0 391.93 405.64 A47.90 47.90 0 0 0 372.83 370.88 A18.30 18.30 0 0 0 370.17 369.22 L232.77 299.37 A328.31 328.31 0 0 1 189.88 273.26 A125.40 125.40 0 0 1 170.89 256.45 A77.50 77.50 0 0 1 150.45 207.53 A125.40 125.40 0 0 1 204.37 98.56 A125.40 125.40 0 0 1 325.72 86.68 A125.40 125.40 0 0 1 385.91 141.82 A47.90 47.90 0 0 1 389.95 177.59 A77.50 77.50 0 0 1 354.44 223.62 A47.90 47.90 0 0 1 334.85 229.95 A47.90 47.90 0 0 1 328.26 230.13 Z"/><path fill="#0E0E10" d="M124.30 226.30 A202.91 202.91 0 0 0 116.29 251.34 A29.60 29.60 0 0 0 117.30 268.90 A77.50 77.50 0 0 0 135.97 297.39 A47.90 47.90 0 0 0 148.72 306.24 L309.29 382.53 A77.50 77.50 0 0 1 352.11 467.34 A202.91 202.91 0 0 1 286.06 581.71 A29.60 29.60 0 0 1 250.52 584.20 A125.40 125.40 0 0 1 195.50 501.83 A47.90 47.90 0 0 1 226.20 448.11 L226.21 448.12 A77.50 77.50 0 0 0 226.45 513.37 A29.60 29.60 0 0 0 247.83 529.91 A29.60 29.60 0 0 0 279.79 513.95 A47.90 47.90 0 0 0 276.21 465.38 A77.50 77.50 0 0 0 246.32 439.82 L178.87 407.15 A328.31 328.31 0 0 1 143.96 387.54 A125.40 125.40 0 0 1 90.73 314.28 A77.50 77.50 0 0 1 103.57 248.03 A125.40 125.40 0 0 1 124.30 226.30 Z"/></svg><span>SAULO PIERROUT</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="inicio.html">Início</a><a href="biblioteca.html">Biblioteca</a><a class="on" href="protocolos.html" aria-current="page">Protocolos</a><a href="animacao.html">Animação</a>
+    </nav>
+    <div class="hperfis"><a href="https://www.instagram.com/saulopierrout/" title="@saulopierrout"><img src="img/perfil-pessoal.jpg" alt="@saulopierrout"></a><a href="https://www.instagram.com/saulomotion/" title="@saulomotion"><img src="img/perfil-profissional.jpg" alt="@saulomotion"></a></div>
   </div>
 </header>
-
 <main>
-<div class="tag">CLAUDE.md inicial</div>
-<h1>Deixe o Claude te conhecer e montar o seu sistema de trabalho</h1>
-<p class="lead">Um arquivo para colocar na sua pasta. Ao abrir o Claude Code, ele te entrevista (vida, trabalho, idiomas, objetivos, projetos) e organiza tudo: o seu <code>CLAUDE.md</code>, as pastas, a memória e os roteiros de trabalho. Dura uns 15 a 20 minutos.</p>
-<div class="cta">
-  <button id="baixar" type="button">Baixar como CLAUDE.md</button>
-  <button id="copiar" type="button" class="sec">Copiar o texto</button>
-</div>
-<p class="small">Nada é enviado para fora do seu computador. O arquivo é genérico: não leva dado pessoal de ninguém.</p>
+  <section class="wrap topo">
+    <div>
+      <div class="rotulo"><i></i><a href="protocolos.html">← Protocolos</a><span>·</span><span>Claude inicial</span></div>
+      <h1>UM CLAUDE.MD<br>QUE <span class="de">entrevista</span><br>VOCÊ<span class="ponto">.</span></h1>
+      <p class="lead">Um arquivo para colocar na sua pasta. Ao abrir o Claude Code, ele te entrevista (vida, trabalho, idiomas, objetivos, projetos) e monta o seu sistema: o seu <code>CLAUDE.md</code>, as pastas, a memória e os roteiros de trabalho. Dura uns 15 a 20 minutos.</p>
+      <div class="acoes"><button class="btn prim" id="baixar" type="button">BAIXAR COMO CLAUDE.MD</button><button class="btn out" id="copiar" type="button">COPIAR O TEXTO</button></div>
+      <p class="pequeno">Nada é enviado para fora do seu computador. O arquivo é genérico: não leva dado pessoal de ninguém.</p>
+    </div>
+    <div class="caixa"><div class="autor">
+      <img src="img/guia-autor.jpg" alt="Saulo Pierrout">
+      <div><b>Criado por Saulo Pierrout</b><p>Motion designer. Montei este sistema no dia a dia de trabalho com o Claude e transformei o que funcionou num arquivo que qualquer pessoa pode usar.</p></div>
+    </div></div>
+  </section>
 
-<div class="autor">
-  <img src="data:image/jpeg;base64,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" alt="Foto de Saulo Pierrout">
-  <div>
-    <b>Criado por Saulo Pierrout</b>
-    <p>Motion designer. Montei este sistema no dia a dia de trabalho com o Claude e transformei o que funcionou num arquivo que qualquer pessoa pode usar.</p>
-  </div>
-</div>
+  <section class="wrap sec" id="como">
+    <div class="rotulo"><i></i>01 · Como usar</div>
+    <h2>Quatro passos, sem programar</h2>
+    <div class="trilha"><div class="linha"></div><div class="etapa"><div class="no">1</div><div class="cab2"><b>Baixe o arquivo</b><p>Salve como <code>CLAUDE.md</code> na pasta principal onde você quer trabalhar. Ou use "Copiar o texto" e cole num arquivo novo com esse nome.</p></div></div><div class="etapa"><div class="no">2</div><div class="cab2"><b>Abra o Claude Code nessa pasta</b><p>E diga: <i>"vamos começar"</i>.</p></div></div><div class="etapa"><div class="no">3</div><div class="cab2"><b>Responda às perguntas</b><p>Pode falar por voz, responder curto ou pular. O Claude salva o progresso, então dá para parar e continuar depois.</p></div></div><div class="etapa"><div class="no">4</div><div class="cab2"><b>Aprove o que ele propõe</b><p>Ele mostra a lista de pastas e arquivos antes de criar qualquer coisa. Nada é apagado.</p></div></div></div>
+    <div class="caixa preta dica"><div>
+      <h4>DICA · LIGUE O MICROFONE</h4>
+      <p><strong>Converse falando, não digitando.</strong> É mais natural, você conta mais coisas e não precisa se preocupar com erro, gagueira ou frase cortada: o Claude entende pelo contexto. Quem se acostuma a falar com ele consegue muito mais no dia a dia. No Windows, o ditado abre com a tecla Windows + H; no Mac e no celular, fica nos ajustes de teclado (confira o caminho na sua versão).</p>
+    </div></div>
+    <p class="pequeno" style="max-width:820px">Depois de configurado, o arquivo original fica guardado como <code>_inicio-entrevista.md</code> (não é lido nas sessões, então não gasta token) e o seu <code>CLAUDE.md</code> passa a ser curto, só sobre você.</p>
+  </section>
 
-<h2><span>01</span>Como usar</h2>
-<ol class="steps">
-<li><b>Baixe o arquivo</b> e salve como <code>CLAUDE.md</code> na pasta principal onde você quer trabalhar (ou use "Copiar o texto" e cole num arquivo novo com esse nome).</li>
-<li><b>Abra o Claude Code nessa pasta</b> e diga: <i>"vamos começar"</i>.</li>
-<li><b>Responda às perguntas.</b> Pode falar por voz, responder curto ou pular. <b>Dica: ligue o microfone.</b> Falar é mais natural, rende mais detalhe e erro ou gagueira não atrapalham. O Claude salva o progresso, então dá para parar e continuar depois.</li>
-<li><b>Aprove o que ele propõe.</b> Ele mostra a lista de pastas e arquivos antes de criar qualquer coisa. Nada é apagado.</li>
-</ol>
-<div class="note">Depois de configurado, o arquivo original fica guardado como <code>_inicio-entrevista.md</code> (não é lido nas sessões, então não gasta token) e o seu <code>CLAUDE.md</code> passa a ser curto, só sobre você.</div>
+  <section class="wrap sec" id="perguntas">
+    <div class="rotulo"><i></i>02 · A entrevista</div>
+    <h2>O que o Claude vai perguntar</h2>
+    <p class="sub">Em rodadas de 3 a 5 perguntas, uma por tema. Se a resposta vier curta, o Claude aprofunda com exemplos e opções. As perguntas marcadas com ⚠ são as importantes: ele explica por que importam. Você pode pular qualquer uma.</p>
+    <div class="rods"><div class="rod"><i>1</i><span>Idioma e jeito de conversar</span></div><div class="rod"><i>1b</i><span>Idiomas que fala, escreve e quer aprender</span></div><div class="rod"><i>2</i><span>Quem é você</span></div><div class="rod"><i>3</i><span>Trabalho, carreira e estudos</span></div><div class="rod"><i>4</i><span>Ferramentas, máquinas e arquivos</span></div><div class="rod"><i>4b</i><span>O que conectar ou enviar para o Claude te conhecer</span></div><div class="rod"><i>5</i><span>Rotina e horários</span></div><div class="rod"><i>6</i><span>Objetivos, projetos e ideias</span></div><div class="rod"><i>7</i><span>Vida pessoal e interesses</span></div><div class="rod"><i>7b</i><span>Escritório: casa, documentos e finanças</span></div><div class="rod"><i>8</i><span>Como o Claude deve trabalhar com você</span></div><div class="rod"><i>9</i><span>Organização das pastas</span></div><div class="rod"><i>10</i><span>Privacidade e limites</span></div><div class="rod"><i>11</i><span>Módulos a ativar</span></div></div>
+  </section>
 
-<h2><span>02</span>O que o Claude vai perguntar</h2>
-<p class="sub">Em rodadas de 3 a 5 perguntas, uma por tema. Se a resposta vier curta, o Claude aprofunda com exemplos e opções. As perguntas marcadas com ⚠ são as importantes: ele explica por que importam. Você pode pular qualquer uma.</p>
-<div class="rod">
-<span><i>1</i>Idioma e jeito de conversar</span>
-<span><i>1b</i>Idiomas que fala, escreve e quer aprender</span>
-<span><i>2</i>Quem é você</span>
-<span><i>3</i>Trabalho, carreira e estudos</span>
-<span><i>4</i>Ferramentas, máquinas e arquivos</span>
-<span><i>4b</i>O que conectar ou enviar para o Claude te conhecer</span>
-<span><i>5</i>Rotina e horários</span>
-<span><i>6</i>Objetivos, projetos e ideias</span>
-<span><i>7</i>Vida pessoal e interesses</span>
-<span><i>7b</i>Escritório: casa, documentos e finanças</span>
-<span><i>8</i>Como o Claude deve trabalhar com você</span>
-<span><i>9</i>Organização das pastas</span>
-<span><i>10</i>Privacidade e limites</span>
-<span><i>11</i>Módulos a ativar</span>
-</div>
+  <section class="wrap sec" id="modulos">
+    <div class="rotulo"><i></i>03 · O sistema</div>
+    <h2>O que você monta</h2>
+    <p class="sub">15 módulos testados no uso real. Você escolhe quais ativar. O Claude só cria pastas e arquivos depois de mostrar a lista e você dar o OK.</p>
+    <div class="grade"><div class="c est"><div class="b"><div class="i"><span class="mono-id">C1 · <b>★ RECOMENDADO</b></span><h3>Central e sessões por projeto</h3><p class="r">Um arquivo sobre você e uma sessão do Claude por projeto, cada uma com o seu contexto.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C2 · <b>★ RECOMENDADO</b></span><h3>Mapa das pastas</h3><p class="r">Tabela que diz o que é cada pasta e onde ler primeiro.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C3 · <b>★ RECOMENDADO</b></span><h3>Memória que não se perde</h3><p class="r">Correções e preferências guardadas, com o porquê e como aplicar.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C4 · <b>★ RECOMENDADO</b></span><h3>Segundo cérebro</h3><p class="r">Notas por tema, ligadas aos projetos, com um mapa de entrada.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C5 · <b>★ RECOMENDADO</b></span><h3>Protocolos de trabalho</h3><p class="r">Início de projeto, triagem de conteúdo, fechamento e segurança.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C6 · <b>★ RECOMENDADO</b></span><h3>Skills e conectores sob controle</h3><p class="r">Só instala depois de ler o código e com o seu OK. Nada de instalar e desinstalar.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C7 · <b>★ RECOMENDADO</b></span><h3>Backup privado</h3><p class="r">Cópia num repositório privado, com a separação entre o que é público e o que não é.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C8</span><h3>Escritório e computador</h3><p class="r">Ficha da máquina, internet, decisões e pendentes, e aviso de toda mudança de configuração.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C9</span><h3>Imagem, vídeo e 3D por IA</h3><p class="r">Trabalho visível por projeto, custo antes de gastar e conferência do resultado.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C10</span><h3>Conteúdo próprio</h3><p class="r">Linha editorial, estilo, identidade visual e referências.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C11</span><h3>Documentos, finanças e rotina</h3><p class="r">Pastas por ano, regras de classificação, preço de trabalho extra e tarefas pesadas à noite.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C12</span><h3>Navegador e automações</h3><p class="r">Um navegador definido, filtros em vez de apagar um a um e confirmação antes de enviar.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C13</span><h3>Estudo de idiomas</h3><p class="r">Nível, objetivo e rotina curta, com correção explicada e glossário próprio.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C14 · <b>★ RECOMENDADO</b></span><h3>Conectar contas e enviar materiais</h3><p class="r">Currículo, LinkedIn, e-mail, nuvem, agenda e mais, uma conexão por vez, só com o seu OK e começando por leitura.</p></div></div></div><div class="c est"><div class="b"><div class="i"><span class="mono-id">C15 · <b>★ RECOMENDADO</b></span><h3>Escritório: documentos, casa e finanças</h3><p class="r">Uma pasta para certidões, contratos, contas e extratos, com índice, aviso de vencimentos e ajustes financeiros. Tudo opcional e privado.</p></div></div></div></div>
+  </section>
 
-<h2><span>03</span>O que você monta</h2>
-<p class="sub">15 módulos testados no uso real. Você escolhe quais ativar.</p>
-<div class="grid">
-<div class="card"><span class="id">C1</span><b>Central e sessões por projeto</b><p>Um arquivo sobre você e uma sessão do Claude por projeto, cada uma com o seu contexto.</p></div>
-<div class="card"><span class="id">C2</span><b>Mapa das pastas</b><p>Tabela que diz o que é cada pasta e onde ler primeiro.</p></div>
-<div class="card"><span class="id">C3</span><b>Memória que não se perde</b><p>Correções e preferências guardadas, com o porquê e como aplicar.</p></div>
-<div class="card"><span class="id">C4</span><b>Segundo cérebro</b><p>Notas por tema, ligadas aos projetos, com um mapa de entrada.</p></div>
-<div class="card"><span class="id">C5</span><b>Protocolos de trabalho</b><p>Início de projeto, triagem de conteúdo, fechamento e segurança.</p></div>
-<div class="card"><span class="id">C6</span><b>Skills e conectores sob controle</b><p>Só instala depois de ler o código e com o seu OK. Nada de instalar e desinstalar.</p></div>
-<div class="card"><span class="id">C7</span><b>Backup privado</b><p>Cópia num repositório privado, com a separação entre o que é público e o que não é.</p></div>
-<div class="card"><span class="id">C8</span><b>Escritório e computador</b><p>Ficha da máquina, internet, decisões e pendentes, e aviso de toda mudança de configuração.</p></div>
-<div class="card"><span class="id">C9</span><b>Imagem, vídeo e 3D por IA</b><p>Trabalho visível por projeto, custo antes de gastar e conferência do resultado.</p></div>
-<div class="card"><span class="id">C10</span><b>Conteúdo próprio</b><p>Linha editorial, estilo, identidade visual e referências.</p></div>
-<div class="card"><span class="id">C11</span><b>Documentos, finanças e rotina</b><p>Pastas por ano, regras de classificação, preço de trabalho extra e tarefas pesadas à noite.</p></div>
-<div class="card"><span class="id">C12</span><b>Navegador e automações</b><p>Um navegador definido, filtros em vez de apagar um a um e confirmação antes de enviar.</p></div>
-<div class="card"><span class="id">C13</span><b>Estudo de idiomas</b><p>Nível, objetivo e rotina curta, com correção explicada e glossário próprio.</p></div>
-<div class="card"><span class="id">C14</span><b>Conectar contas e enviar materiais</b><p>Currículo, LinkedIn, e-mail, nuvem, agenda e mais, uma conexão por vez, só com o seu OK e começando por leitura.</p></div>
-<div class="card"><span class="id">C15</span><b>Escritório: documentos, casa e finanças</b><p>Uma pasta para certidões, contratos, contas e extratos, com índice, aviso de vencimentos e ajustes financeiros. Tudo opcional e privado.</p></div>
-</div>
+  <section class="wrap sec" id="regras">
+    <div class="rotulo"><i></i>04 · As regras</div>
+    <h2>As regras que ele aplica</h2>
+    <p class="sub">22 regras prontas; você escolhe. As principais:</p>
+    <div class="grade quatro"><div class="c est"><div class="b"><div class="i"><h3>Gastar menos</h3><p class="r">Resposta curta, nível de esforço indicado a cada tarefa, custo dito antes de gastar e busca por palavra-chave em arquivo grande.</p></div></div></div><div class="c est"><div class="b"><div class="i"><h3>Decidir melhor</h3><p class="r">Uma recomendação com o motivo, em vez de uma lista de opções.</p></div></div></div><div class="c est"><div class="b"><div class="i"><h3>Confiar</h3><p class="r">Nunca inventa, confirma antes do que não tem volta e avisa toda mudança de configuração, com o valor antigo e como desfazer.</p></div></div></div><div class="c est"><div class="b"><div class="i"><h3>Entregar certo</h3><p class="r">Brief antes de produzir, análise de custo e prazo antes de aceitar trabalho e conferência antes de entregar.</p></div></div></div></div>
+  </section>
 
-<h2><span>04</span>As regras que ele aplica</h2>
-<p class="sub">22 regras prontas; você escolhe. As principais:</p>
-<div class="grid">
-<div class="card"><b>Gastar menos</b><p>Resposta curta, nível de esforço indicado a cada tarefa, custo dito antes de gastar e busca por palavra-chave em arquivo grande.</p></div>
-<div class="card"><b>Decidir melhor</b><p>Uma recomendação com o motivo, em vez de uma lista de opções.</p></div>
-<div class="card"><b>Confiar</b><p>Nunca inventa, confirma antes do que não tem volta e avisa toda mudança de configuração, com o valor antigo e como desfazer.</p></div>
-<div class="card"><b>Entregar certo</b><p>Brief antes de produzir, análise de custo e prazo antes de aceitar trabalho e conferência antes de entregar.</p></div>
-</div>
-
-<details>
-<summary>Ver o arquivo completo</summary>
-<pre id="previa"></pre>
-</details>
+  <section class="wrap sec" id="arquivo">
+    <div class="rotulo"><i></i>05 · O arquivo</div>
+    <h2>Veja o texto completo</h2>
+    <details><summary>VER O ARQUIVO COMPLETO +</summary><pre id="previa"></pre></details>
+  </section>
 </main>
 
-<footer>
-  <span class="logo" aria-hidden="true"><svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="68.14 56.29 389.24 552.68"><path fill="currentColor" d="M328.26 230.12 A77.50 77.50 0 0 0 341.32 176.02 A47.90 47.90 0 1 0 272.15 224.96 L378.11 278.76 A125.40 125.40 0 0 1 431.52 330.68 A47.90 47.90 0 0 1 433.50 334.77 A47.90 47.90 0 0 1 437.28 351.16 A77.50 77.50 0 0 1 433.57 379.04 A125.40 125.40 0 0 1 421.15 405.89 A202.91 202.91 0 0 1 371.88 460.55 A202.91 202.91 0 0 0 388.84 426.51 A47.90 47.90 0 0 0 391.93 405.64 A47.90 47.90 0 0 0 372.83 370.88 A18.30 18.30 0 0 0 370.17 369.22 L232.77 299.37 A328.31 328.31 0 0 1 189.88 273.26 A125.40 125.40 0 0 1 170.89 256.45 A77.50 77.50 0 0 1 150.45 207.53 A125.40 125.40 0 0 1 204.37 98.56 A125.40 125.40 0 0 1 325.72 86.68 A125.40 125.40 0 0 1 385.91 141.82 A47.90 47.90 0 0 1 389.95 177.59 A77.50 77.50 0 0 1 354.44 223.62 A47.90 47.90 0 0 1 334.85 229.95 A47.90 47.90 0 0 1 328.26 230.13 Z"/><path fill="currentColor" d="M124.30 226.30 A202.91 202.91 0 0 0 116.29 251.34 A29.60 29.60 0 0 0 117.30 268.90 A77.50 77.50 0 0 0 135.97 297.39 A47.90 47.90 0 0 0 148.72 306.24 L309.29 382.53 A77.50 77.50 0 0 1 352.11 467.34 A202.91 202.91 0 0 1 286.06 581.71 A29.60 29.60 0 0 1 250.52 584.20 A125.40 125.40 0 0 1 195.50 501.83 A47.90 47.90 0 0 1 226.20 448.11 L226.21 448.12 A77.50 77.50 0 0 0 226.45 513.37 A29.60 29.60 0 0 0 247.83 529.91 A29.60 29.60 0 0 0 279.79 513.95 A47.90 47.90 0 0 0 276.21 465.38 A77.50 77.50 0 0 0 246.32 439.82 L178.87 407.15 A328.31 328.31 0 0 1 143.96 387.54 A125.40 125.40 0 0 1 90.73 314.28 A77.50 77.50 0 0 1 103.57 248.03 A125.40 125.40 0 0 1 124.30 226.30 Z"/></svg></span>
-  <span>Criado por Saulo Pierrout · <a href="https://www.linkedin.com/in/saulopierrout/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/saulomotion/" target="_blank" rel="noopener">Instagram</a></span>
-</footer>
+<footer><div class="fwrap"><span>SAULO PIERROUT · PROTOCOLOS · CLAUDE INICIAL</span><span>@saulopierrout · @saulomotion · saulopierrout.designer@gmail.com</span></div></footer>
+<div class="aviso-copia" id="avisoCopia" role="status">TEXTO COPIADO ✓</div>
 
 <script type="text/plain" id="seed">
 # CLAUDE.md inicial · Entrevista e montagem do seu sistema
@@ -613,13 +641,13 @@ Nota "este arquivo é mantido vivo" (como atualizar e avisar)
 <script>
 var seed=document.getElementById('seed').textContent.replace(/^\n/,'');
 document.getElementById('previa').textContent=seed;
+function aviso(t){var a=document.getElementById('avisoCopia');a.textContent=t;a.classList.add('on');setTimeout(function(){a.classList.remove('on')},1800)}
 document.getElementById('baixar').addEventListener('click',function(){
   try{var b=new Blob([seed],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(b);a.download='CLAUDE.md';document.body.appendChild(a);a.click();a.remove();}catch(e){this.textContent='Use "Copiar o texto"'}
+  a.href=URL.createObjectURL(b);a.download='CLAUDE.md';document.body.appendChild(a);a.click();a.remove();}catch(e){aviso('USE "COPIAR O TEXTO"')}
 });
 document.getElementById('copiar').addEventListener('click',function(){
-  var b=this;
-  try{navigator.clipboard.writeText(seed).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar o texto'},1800)})}catch(e){b.textContent='Abra "Ver o arquivo" e copie'}
+  try{navigator.clipboard.writeText(seed).then(function(){aviso('TEXTO COPIADO ✓')},function(){aviso('NÃO FOI POSSÍVEL COPIAR')})}catch(e){aviso('NÃO FOI POSSÍVEL COPIAR')}
 });
 </script>
 </body>
